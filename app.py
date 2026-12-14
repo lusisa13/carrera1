@@ -17,7 +17,7 @@ st.set_page_config(page_title="Sistema de Caja - Enduro", page_icon="🏎️", l
 # Lista general de categorías
 CATEGORIAS = [
     "Sénior A", "Senior B", "Júnior A", "Junior B", "Master A", "Master B",
-    "Master C", "Master D", "Master Principiantes", "Master Leyenda A", "Master Leyenda B", 
+    "Master C", "Master D", "Master Principiantes", "Master Leyenda",
     "Principiantes A1", "Principiantes A2", "Principiantes B", "Sub17",
     "Infantiles A", "Infantiles B", "Mini", "Damas", "Otra"
 ]
@@ -58,8 +58,18 @@ def guardar_autoguardado():
         json.dump(datos, f, ensure_ascii=False, indent=4)
 
 
+# Migración: actualiza el seguro de $35.000 a $40.000 en los pilotos ya cargados
+_seguro_actualizado = False
+for _p in st.session_state.pilotos:
+    if _p.get("situacion") == "Solo Seguro" and _p.get("monto") == 35000.0:
+        _p["monto"] = 40000.0
+        _seguro_actualizado = True
+if _seguro_actualizado:
+    guardar_autoguardado()
+
+
 # Funciones auxiliares
-def resolver_situacion(opcion_sit, dia_mes=None, monto_custom=0.0, medio_op="Efectivo", dest_op="Mercedes", tarifa_manual=110000.0):
+def resolver_situacion(opcion_sit, dia_mes=None, monto_custom=0.0, medio_op="Efectivo", dest_op="Mercedes", tarifa_manual=100000.0):
     if opcion_sit == "Pagó Tarifa":
         if dia_mes is not None:
             if dia_mes <= 12:
@@ -530,7 +540,7 @@ if menu == "1. Registrar Piloto":
             elif situacion_op == "Monto Personalizado":
                 monto_personalizado = st.number_input("Ingrese el Monto Personalizado ($):", min_value=0.0, value=0.0, step=1000.0)
             elif situacion_op == "Solo Seguro":
-                st.info("Monto fijo retenido por seguro: **$35.000**")
+                st.info("Monto fijo retenido por seguro: **$40.000**")
             elif situacion_op == "Indistinto / Nulo":
                 st.info("Monto sin especificar o nulo: **$0**")
             else:
@@ -710,7 +720,7 @@ elif menu == "3. Balance de Caja y Seguro":
 
         col_m1, col_m2, col_m3 = st.columns(3)
         col_m1.metric("Recaudación Bruta", f"${recaudacion_bruta:,.2f}")
-        col_m2.metric("Retención Seguro ($35k/u)", f"${retencion_seguro:,.2f}")
+        col_m2.metric("Retención Seguro ($40k/u)", f"${retencion_seguro:,.2f}")
         col_m3.metric("Neto Antes de Gastos", f"${neto_antes_gastos:,.2f}")
 
         col_m4, col_m5, col_m6 = st.columns(3)
@@ -729,10 +739,10 @@ elif menu == "4. Clasificación por Montos":
         st.info("No hay pilotos registrados.")
     else:
         grupos = [
-            ("Tramo 1: Del 7 al 12 ($110.000)", 100000.0, "Pagado"),
+            ("Tramo 1: Del 7 al 12 ($100.000)", 100000.0, "Pagado"),
             ("Tramo 2: Del 13 al 17 ($130.000)", 130000.0, "Pagado"),
             ("Tramo 3: Del 18 al 19 ($140.000)", 140000.0, "Pagado"),
-            ("Solo Seguro ($35.000)", 40000.0, "Solo Seguro"),
+            ("Solo Seguro ($40.000)", 40000.0, "Solo Seguro"),
             ("Monto Personalizado", None, "Personalizado"),
             ("Indistinto / Nulo ($0)", 0.0, "Indistinto/Nulo"),
             ("Deudores ($0)", None, "Adeuda"),
