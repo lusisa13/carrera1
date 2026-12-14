@@ -63,7 +63,7 @@ def resolver_situacion(opcion_sit, dia_mes=None, monto_custom=0.0, medio_op="Efe
     if opcion_sit == "Pagó Tarifa":
         if dia_mes is not None:
             if dia_mes <= 12:
-                monto = 110000.0
+                monto = 100000.0
             elif dia_mes <= 17:
                 monto = 130000.0
             else:
@@ -73,7 +73,7 @@ def resolver_situacion(opcion_sit, dia_mes=None, monto_custom=0.0, medio_op="Efe
         return monto, medio_op, dest_op, "Pagado"
 
     elif opcion_sit == "Solo Seguro":
-        return 35000.0, medio_op, dest_op, "Solo Seguro"
+        return 40000.0, medio_op, dest_op, "Solo Seguro"
 
     elif opcion_sit == "Monto Personalizado":
         return float(monto_custom), medio_op, dest_op, "Personalizado"
@@ -516,7 +516,7 @@ if menu == "1. Registrar Piloto":
         col1, col2 = st.columns(2)
 
         dia_pago = None
-        tarifa_manual = 110000.0
+        tarifa_manual = 100000.0
         monto_personalizado = 0.0
 
         with col1:
@@ -525,7 +525,7 @@ if menu == "1. Registrar Piloto":
                 if usar_fecha:
                     dia_pago = st.number_input("Día del mes (1-31):", min_value=1, max_value=31, value=7)
                 else:
-                    tarifas_fijas = [110000.0, 130000.0, 140000.0]
+                    tarifas_fijas = [100000.0, 130000.0, 140000.0]
                     tarifa_manual = st.selectbox("Seleccionar Tarifa Fija:", tarifas_fijas, format_func=lambda x: f"${x:,.0f}")
             elif situacion_op == "Monto Personalizado":
                 monto_personalizado = st.number_input("Ingrese el Monto Personalizado ($):", min_value=0.0, value=0.0, step=1000.0)
@@ -620,7 +620,7 @@ elif menu == "2. Modificar / Eliminar Piloto":
                 nueva_cat = col_m3.selectbox("Nueva categoría:", CATEGORIAS, index=idx_cat)
 
                 dia_pago = None
-                tarifa_manual = 110000.0
+                tarifa_manual = 100000.0
                 monto_custom = 0.0
 
                 if nueva_sit == "Pagó Tarifa":
@@ -628,7 +628,7 @@ elif menu == "2. Modificar / Eliminar Piloto":
                     if usar_fecha_mod:
                         dia_pago = st.number_input("Día del mes (1-31):", min_value=1, max_value=31, value=7)
                     else:
-                        tarifas_fijas = [110000.0, 130000.0, 140000.0]
+                        tarifas_fijas = [100000.0, 130000.0, 140000.0]
                         tarifa_manual = st.selectbox("Seleccionar Tarifa Fija:", tarifas_fijas, format_func=lambda x: f"${x:,.0f}")
                 elif nueva_sit == "Monto Personalizado":
                     monto_custom = st.number_input("Monto personalizado ($):", min_value=0.0, value=float(piloto_actual['monto']), step=1000.0)
@@ -688,7 +688,7 @@ elif menu == "3. Balance de Caja y Seguro":
         gratis = situaciones.count("Gratis")
 
         recaudacion_bruta = sum(p["monto"] for p in st.session_state.pilotos)
-        retencion_seguro = total_pilotos * 35000.0
+        retencion_seguro = total_pilotos * 40000.0
         neto_antes_gastos = recaudacion_bruta - retencion_seguro
         total_gastos = sum(g["monto"] for g in st.session_state.gastos)
         neto_final = neto_antes_gastos - total_gastos
@@ -729,10 +729,10 @@ elif menu == "4. Clasificación por Montos":
         st.info("No hay pilotos registrados.")
     else:
         grupos = [
-            ("Tramo 1: Del 7 al 12 ($110.000)", 110000.0, "Pagado"),
+            ("Tramo 1: Del 7 al 12 ($110.000)", 100000.0, "Pagado"),
             ("Tramo 2: Del 13 al 17 ($130.000)", 130000.0, "Pagado"),
             ("Tramo 3: Del 18 al 19 ($140.000)", 140000.0, "Pagado"),
-            ("Solo Seguro ($35.000)", 35000.0, "Solo Seguro"),
+            ("Solo Seguro ($35.000)", 40000.0, "Solo Seguro"),
             ("Monto Personalizado", None, "Personalizado"),
             ("Indistinto / Nulo ($0)", 0.0, "Indistinto/Nulo"),
             ("Deudores ($0)", None, "Adeuda"),
