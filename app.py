@@ -17,7 +17,7 @@ st.set_page_config(page_title="Sistema de Caja - Enduro", page_icon="🏎️", l
 # Lista general de categorías
 CATEGORIAS = [
     "Sénior A", "Senior B", "Júnior A", "Junior B", "Master A", "Master B",
-    "Master C", "Master D", "Master Principiantes", "Master Leyenda",
+    "Master C", "Master D", "Master Principiantes", "Master Leyenda A", "Master Leyenda B"; 
     "Principiantes A1", "Principiantes A2", "Principiantes B", "Sub17",
     "Infantiles A", "Infantiles B", "Mini", "Damas", "Otra"
 ]
